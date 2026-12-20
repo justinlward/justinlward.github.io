@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i3 · Justin Ward</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css"></head><body>
+<script src="side.js"></script>
+<main><div class="case">
+<div class="chero"><video src="../heroes/out/i3.mp4" poster="../heroes/out/i3.jpg" autoplay muted loop playsinline></video></div>
+<div class="facts">
+ <div><span class="lab">Role</span><b>Graphic Designer II, Creative Ops</b></div>
+ <div><span class="lab">Day job</span><b>Training graphics for the Navy</b></div>
+ <div><span class="lab">Also</span><b>Social, print, events, and tools for the team</b></div>
+ <div><span class="lab">Timeline</span><b>2025 to now</b></div>
+</div>
+<p class="lead">My day job is training graphics, and that work stays inside the program. This page is the rest: the scripts I built for our production work, plus the ads and event graphics.</p>
+
+<section class="sec" id="scripts"><span class="lab">Case study · tools for the team</span><h2>Our production rules, turned into scripts.</h2>
+<figure class="tool" style="max-width:none;margin:0 0 22px"><img src="../img/i3/tools/hero-newcard.png" alt="The New Card dialog open over a training illustration in Illustrator"></figure>
+<p>Every training graphic follows the same rules: where the files live, what they're named, what size the artboard is for each slide type, and which PNGs go to the developers. Each new card meant making a folder, three subfolders, a document at the right size, a filename built from the ticket, and later two or three exports per artboard. None of it was hard. It just took a couple of minutes every time, and a filename or an export size is easy to get slightly wrong by hand.</p>
+<p>So I wrote a set of Illustrator scripts that do those steps the same way every time. I worked out what each step needed to do, used Figma Make to write the JavaScript, and tested and tuned it in Illustrator until it ran clean. Setting up a card went from about two minutes to about five seconds.</p>
+
+<h3 class="h3">1. New Card</h3>
+<p>One form replaces the whole setup. You enter the ticket, track, sprint and lesson, and pick the slide type. The size list changes to match that slide type. The script builds the folder structure (Working, Export, Resources), creates the Illustrator file at the right size and settings, and names it from the ticket. The two lines at the bottom preview both filenames before anything is made: the working file keeps the sprint number, the exports drop it.</p>
+<figure class="tool"><img src="../img/i3/tools/newcard.png" alt="New Card dialog with ticket fields, slide type and a live filename preview"></figure>
+
+<h3 class="h3">2. Dual Export</h3>
+<p>Each artboard exports twice. One PNG is transparent and cropped to the art with even padding, measured at the final output size so the spacing is the same on every card. The other keeps the full board on our standard gray. Files are numbered by artboard position, so the developer always knows which is which.</p>
+<figure class="tool"><img src="../img/i3/tools/dualexport.png" alt="Dual Export: a transparent fitted PNG next to a gray full-board PNG, with their filenames"></figure>
+
+<h3 class="h3">3. Change Slide Type</h3>
+<p>Sometimes a reviewer changes the slide format after the art is done. This resizes the artboards to the new format, on one file or a whole folder, and saves converted copies so the original is safe. The art doesn't move. You see the old and new bounds and adjust the layout yourself, because that part needs a designer's eye.</p>
+<figure class="tool"><img src="../img/i3/tools/slidetype.png" alt="Change Slide Type dialog with the old and new artboard bounds drawn over the art"></figure>
+
+<h3 class="h3">4. Lesson File Renamer</h3>
+<p>When a lesson number changes, every file for that card has to change with it. This shows the full list of old and new names before it renames anything, and it only matches the exact lesson number, so 3.4.2 doesn't touch 3.4.20.</p>
+<figure class="tool"><img src="../img/i3/tools/renamer.png" alt="Lesson File Renamer dialog"></figure>
+
+<h3 class="h3">5. Quality gate (prototype)</h3>
+<p>A check before export. The automatic part looks at the things a person shouldn't have to: is the file saved, is it RGB, are the raster settings right. Any of those stops the export. Then you tick what's on the card, like callouts or tables, and the checklist shows only the review items that apply. Export stays off until you confirm you've checked them.</p>
+<figure class="tool"><img src="../img/i3/tools/qa.png" alt="Quality gate dialog with automatic preflight, content checkboxes and a checklist"></figure>
+
+<h3 class="h3">6. Backup recovery</h3>
+<p>For the day something goes wrong. It sorts a messy folder of recovered backups into a clean staging folder by track, keeps one copy of exact duplicates, holds two different versions of the same file for a person to decide, and sets aside anything it can't identify. It writes a manifest of what it did and doesn't check anything in on its own.</p>
+<figure class="tool"><img src="../img/i3/tools/stager.png" alt="Backup stager with routing, per-file outcomes and a manifest"></figure>
+
+<p>The thread through all six: none of them makes a design decision. They handle the parts of the job that have one right answer, and each one shows its work first, as a filename preview, a before-and-after list, a report or a manifest, so the next person can check it.</p>
+<p class="cap2">Recreated interfaces, built from the scripts' own controls, with made-up ticket and lesson names. The real project names and the scripts themselves stay private.</p></section>
+
+<section class="sec" id="iitsec"><span class="lab">Event graphic</span><h2>I/ITSEC, booth #2261.</h2>
+<p>A pre-show social graphic for LinkedIn, Facebook and Instagram, aimed at the virtual training and XR crowd. The brief had real limits: no I/ITSEC logo, nothing close to controlled program details, and the picture had to carry the message instead of the copy. I built a glitch texture system from our interactive media work and ran it through several color rounds. The final files went out about an hour after the request for exports.</p>
+<div class="sq" style="margin-top:18px"><img src="../img/i3/iitsec-d1.jpg" alt="I/ITSEC draft 1"><img src="../img/i3/iitsec-d3.jpg" alt="I/ITSEC draft 3"><img src="../img/i3/iitsec-d4.jpg" alt="I/ITSEC draft 4"><img src="../img/i3/iitsec-d5.jpg" alt="I/ITSEC draft 5"><img src="../img/i3/iitsec-t2.jpg" alt="Texture study"><img src="../img/i3/iitsec-t4.jpg" alt="Texture study"><img src="../img/i3/iitsec-t6.jpg" alt="Texture study"><img src="../img/i3/iitsec-tex.jpg" alt="Texture sheet"></div></section>
+
+<section class="sec" id="ad"><span class="lab">Print</span><h2>A half-page ad, by the end of the day.</h2>
+<p>A rush request: a half-page ad in the Chamber's Initiatives magazine, February edition, to present i3 as a whole. The brief asked for the energy of a classic sports-brand ad, "Solving the Nation's Toughest Problems" set bold, and a UH-60 with a digital look, its rotor cutting through the letters. I sourced a public photo from DVIDS and sent three directions the same day. The review group picked the second for the shapes the big UH-60 made behind the line. I fixed one brand detail (the i in i3 is always lowercase) and delivered it with bleed.</p>
+<div class="tri" style="margin-top:18px"><img src="../img/i3/ad-opt1.jpg" alt="Ad option 1"><img class="pick" src="../img/i3/ad-final.jpg" alt="Ad option 2, the final"><img src="../img/i3/ad-opt3.jpg" alt="Ad option 3"></div>
+<p class="cap2">Middle: the one that ran. Half page, 8.25 × 5.45 in.</p></section>
+
+<section class="sec" id="heroesrun"><span class="lab">Social</span><h2>9/11 Heroes Run, for i3 Cares.</h2>
+<p>Race-day posts for the 9/11 Heroes Run, in feed and story sizes: a "What to Expect" post, a two-weeks-out countdown, and the final with the sponsor logos.</p>
+<div class="hr4" style="margin-top:18px"><img src="../img/heroesrun/hr02.jpg" alt="What to Expect, feed post"><img src="../img/heroesrun/story-2weeks.jpg" alt="Two weeks out, story"><img src="../img/heroesrun/story-raceday.jpg" alt="What to expect on race day, story"><img src="../img/heroesrun/hr05.jpg" alt="Final feed post with sponsor logos"></div></section>
+
+<a class="next" href="martinfed.html"><span class="lab">Next case study</span><b>MartinFed →</b></a>
+</div></main></body></html>
