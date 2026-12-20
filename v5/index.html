@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justin Ward, brand and visual designer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css"></head><body>
+<script src="side.js"></script>
+<main>
+<div class="wall">
+<div class="col">
+ <a class="t" id="i3" href="i3.html" style="--ar:16/10"><video src="../heroes/out/web/i3.mp4" poster="../heroes/out/web/i3.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>i3</b><i>Magazine ad, event graphics and tools, 2025 to now</i></span></a>
+ <a class="t" id="orchid" href="orchid.html" style="--ar:4/5"><video src="../heroes/out/web/orchid-tall.mp4" poster="../heroes/out/web/orchid-tall.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>Orchid Design Studio</b><i>A 3D tool I built</i></span></a>
+ <a class="t" id="tdi" href="tdi.html" style="--ar:16/10"><video src="../heroes/out/web/tdi.mp4" poster="../heroes/out/web/tdi.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>The Diana Initiative</b><i>Conference identity, 2024</i></span></a>
+ <a class="t" id="church" href="church.html" style="--ar:4/5"><video src="../heroes/out/web/church-tall.mp4" poster="../heroes/out/web/church-tall.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>Essential Church</b><i>Lighting install and programming, 2025</i></span></a>
+ <a class="t" id="valnet" href="valnet.html" style="--ar:16/10"><video src="../heroes/out/web/valnet.mp4" poster="../heroes/out/web/valnet.jpg" muted loop playsinline preload="auto" autoplay></video><span class="ln"><b>Valnet</b><i>Feature art for all of Valnet's sites, 2024</i></span></a>
+</div>
+<div class="col">
+ <a class="t" id="hma" href="hma.html" style="--ar:4/5"><video src="../heroes/out/web/hma-tall.mp4" poster="../heroes/out/web/hma-tall.jpg" muted loop playsinline preload="auto" autoplay></video><span class="ln"><b>Huntsville Museum of Art</b><i>Social and marketing for eight exhibitions</i></span></a>
+ <a class="t" id="martinfed" href="martinfed.html" style="--ar:16/10"><video src="../heroes/out/web/martinfed.mp4" poster="../heroes/out/web/martinfed.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>MartinFederal</b><i>Brand, website, social and film, 2021 to 2023</i></span></a>
+ <a class="t" id="bloom" href="bloom.html" style="--ar:4/5"><video src="../heroes/out/web/bloom-tall.mp4" poster="../heroes/out/web/bloom-tall.jpg" muted loop playsinline preload="auto" autoplay></video><span class="ln"><b>Bloom Studio</b><i>Live visuals, played from a controller</i></span></a>
+ <a class="t" id="heroesrun" href="i3.html#heroesrun" style="--ar:16/10"><video src="../heroes/out/web/heroesrun.mp4" poster="../heroes/out/web/heroesrun.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>9/11 Heroes Run</b><i>Race-day social for i3 Cares, 2025</i></span></a>
+ <a class="t" id="projection" href="projection.html" style="--ar:16/10"><video src="../heroes/out/web/projection.mp4" poster="../heroes/out/web/projection.jpg" muted loop playsinline preload="none" data-hover></video><span class="ln"><b>Emergence</b><i>Projection piece from my BFA show, UAH, 2022</i></span></a>
+</div>
+</div>
+<section class="about" id="about"><span class="lab">About</span>
+<p>I'm a brand and visual designer in Huntsville. I've worked in-house at a defense contractor and an art museum, and freelance for a conference and a few local businesses. I also build my own visual tools.</p></section>
+</main>
+<script>
+// Only a few tiles move on their own. The rest play while you hover or focus them; on touch screens they play while on screen.
+const hov=matchMedia('(hover:hover)').matches;
+document.querySelectorAll('video[data-hover]').forEach(v=>{
+  const t=v.closest('.t');
+  if(hov){const on=()=>{v.preload='auto';v.play().catch(()=>{})},off=()=>v.pause();
+    t.addEventListener('mouseenter',on);t.addEventListener('mouseleave',off);t.addEventListener('focus',on);t.addEventListener('blur',off);}
+  else new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.5}).observe(v);
+});
+</script>
+</body></html>
