@@ -4,8 +4,8 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Justin Ward"><meta property="og:title" content="Graphic design and team tools at i3, by Justin Ward"><meta property="og:description" content="I&#x27;m a Graphic Designer II at i3 in Huntsville, Alabama. See the ads and event graphics I made and the scripts I built for our production work."><meta property="og:url" content="https://justinlward.github.io/v5/i3.html"><meta property="og:image" content="https://justinlward.github.io/heroes/out/i3.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="../favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=2"></head><body>
-<script src="side.js"></script>
+<link rel="stylesheet" href="site.css?v=3"></head><body>
+<script src="side.js?v=2"></script>
 <main><div class="case">
 <div class="chero"><video src="../heroes/out/i3.mp4" poster="../heroes/out/i3.jpg" autoplay muted loop playsinline></video></div>
 <div class="facts">
@@ -19,7 +19,7 @@
 <section class="sec" id="scripts"><span class="lab">Case study: tools for the team</span><h2>I turned our production rules into scripts.</h2>
 <figure class="tool" style="max-width:none;margin:0 0 22px"><img src="../img/i3/tools/hero-newcard.png" alt="The New Card dialog open over a training illustration in Illustrator"></figure>
 <p>Every training graphic follows the same rules: where the files live, what they're named, what size the artboard is for each slide type, and which PNGs go to the developers. Each new card meant making a folder, three subfolders, a document at the right size, a filename built from the ticket, and later two or three exports per artboard. None of it was hard. It just took a couple of minutes every time, and a filename or an export size is easy to get slightly wrong by hand.</p>
-<p>So I wrote a set of Illustrator scripts that do those steps the same way every time. I worked out what each step needed to do, used Figma Make to write the JavaScript, and tested and tuned it in Illustrator until it ran clean. Setting up a card went from about two minutes to about five seconds.</p>
+<p>So I wrote a set of Illustrator scripts that do those steps the same way every time. I worked out what each step needed to do, then tested and tuned the scripts in Illustrator until they ran clean. Setting up a card went from about two minutes to about five seconds.</p>
 
 <h3 class="h3">1. New Card</h3>
 <p>One form replaces the whole setup. You enter the ticket, track, sprint and lesson, and pick the slide type. The size list changes to match that slide type. The script builds the folder structure (Working, Export, Resources), creates the Illustrator file at the right size and settings, and names it from the ticket. The two lines at the bottom preview both filenames before anything is made: the working file keeps the sprint number, the exports drop it.</p>

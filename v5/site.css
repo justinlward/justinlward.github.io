@@ -111,3 +111,12 @@ aside .links{flex-direction:column;flex-wrap:nowrap;gap:9px;padding:0 10px;font:
 .cv .job{margin:22px 0 0}.cv .job b{font-size:18px}.cv .job .when{float:right;color:var(--dim);font-size:14px}.cv .job .at{color:var(--dim);font-size:15px;margin:2px 0 6px}
 .cv ul{margin:6px 0 0;padding-left:20px;line-height:1.55}.cv p{line-height:1.6}
 @media print{html,main,.case{background:#fff!important;min-height:0!important}a[href$=".pdf"]{display:none}aside{display:none}main{margin:0!important;padding:0!important}.cv h2{margin-top:22px}body{background:#fff;color:#000}}
+
+/* On phones the side menu becomes one row, so the page itself starts on the first screen. The contact links move to the end of the page. */
+.foot{display:none}
+@media screen and (max-width:900px){
+ aside{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;background:var(--side);border-radius:10px;padding:12px 16px}
+ aside .brand{background:none;padding:0}aside .brand .lab,aside .intro,aside .links,aside .now{display:none}aside .brand b{font-size:17px;white-space:nowrap}
+ aside nav{flex-direction:row;gap:16px;padding:0}aside nav .grp{margin-top:0}aside nav a.on::before{content:none}
+ .foot{display:flex;border-top:1px solid var(--line);margin:32px var(--gap) 0;padding:20px 0 28px}
+}

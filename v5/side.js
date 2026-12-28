@@ -11,4 +11,6 @@ document.body.insertAdjacentHTML("afterbegin",`<aside>
 <div class="links"><a href="mailto:wardjlamar@gmail.com">Email</a><a href="https://www.linkedin.com/in/justinlamarward/" rel="me">LinkedIn</a><a href="https://www.behance.net/JLaMar" rel="me">Behance</a><a href="https://github.com/justinlward" rel="me">GitHub</a></div>
 <div class="now"><img src="../img/i3/i3-logo.png" alt="i3" width="54" height="54" style="border-radius:6px;flex:none"><div><span class="lab">Now</span><br>Graphic Designer II at i3, making training graphics for the Navy.</div></div>
 </aside>`);
+// Phones only: the contact links sit at the end of the page. The CV already shows them at the top.
+if(here!=="cv.html")addEventListener("DOMContentLoaded",()=>document.querySelector("main").insertAdjacentHTML("afterend",`<div class="links foot">${document.querySelector("aside .links").innerHTML}</div>`));
 })();
